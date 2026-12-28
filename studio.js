@@ -105,11 +105,11 @@ function annotate(n){
  $('#note-count').textContent=(n+1)+' / 2';
  $('#next-note').textContent=n?'Previous note':'Next note';
  document.querySelectorAll('#draft [data-note]').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
- if(!reduced)note.animate([{opacity:.15,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+ note.getAnimations().forEach(a=>a.cancel());
+ if(!reduced)note.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
 }
 function manuscript(g,s,flip=true){
- const sheet=$('.paper:not(.turning)'),leaf=flip&&!reduced?sheet.cloneNode(true):null;
- const forward=s>stage||g>genre;
+ const passage=$('#draft');
  genre=g;stage=s;
  let n=0;
  $('#draft-label').textContent=genres[g]+' / '+stages[s];
@@ -125,7 +125,10 @@ function manuscript(g,s,flip=true){
  document.querySelectorAll('#examples button').forEach((b,i)=>b.setAttribute('aria-pressed',String(g===i)));
  document.querySelectorAll('#drafts button').forEach((b,i)=>b.setAttribute('aria-pressed',String(s===i)));
  annotate(0);
- if(leaf)turnSheet(sheet,leaf,forward);
+ if(flip&&!reduced){
+  passage.getAnimations().forEach(a=>a.cancel());
+  passage.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+ }
 }
 $('#next-note').onclick=()=>annotate(1-annotation);
 $('#turn').onclick=()=>manuscript(genre,(stage+1)%3);

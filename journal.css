@@ -171,3 +171,68 @@
 @media(max-width:540px){.ribbon .pager-nav{display:none}.ribbon .nav-lab{display:inline}}
 @media(max-width:365px){.ribbon .wrap{gap:.22rem;font-size:.8rem}.ribbon button{padding:0 .55rem}}
 @media(prefers-reduced-motion:reduce){.seal path,.subpage *,.studio *,.starting *,.volume,.volume *{animation:none!important;transition:none!important}}
+
+/* Workshop: a compact, typeset reading desk, in the school's paper and wine palette. */
+#workshop{background:#f1eee6;border-block:1px solid #ddd6c9}
+#workshop>.wrap{padding-block:clamp(3.4rem,6vw,6.3rem)}
+#workshop .lab-head{margin-bottom:clamp(1.9rem,3.4vw,3.3rem);gap:2rem}
+#workshop .lab-head>p{font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.6;color:#4a443d;max-width:43ch}
+#workshop .manuscript{perspective:none;position:relative}
+#workshop .manuscript:before,#workshop .manuscript:after,#workshop .paper:before{display:none;content:none}
+#workshop .paper{padding:0;background:#fdfbf6;border:1px solid #c7bca7;box-shadow:0 7px 22px #5929180b;overflow:hidden}
+#workshop .workshop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;background:#78192f;color:#fff8ee;padding:.85rem clamp(1.25rem,3vw,2.7rem)}
+#workshop .workshop-toolbar>p{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ead8d5;flex:none}
+#workshop #examples{margin:0;border:0;gap:clamp(.8rem,2.6vw,2.3rem);justify-content:flex-end;flex-wrap:wrap;align-items:center}
+#workshop #examples button{color:#edd6d9;padding:.57rem 0 .4rem;font-size:.98rem;line-height:1.3;font-weight:700;border:0;border-bottom:2px solid transparent}
+#workshop #examples button[aria-pressed=true],#workshop #examples button:hover{color:#fff8ee;border-color:#fff8ee}
+#workshop .folio{padding:1rem clamp(1.25rem,3vw,2.7rem);color:#73665b;background:#f8f5ed;border-bottom:1px solid #ddd4c4;letter-spacing:.08em;font-size:.77rem}
+#workshop .spread{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch;margin:0;gap:0;min-height:0}
+#workshop .workshop-reading{padding:clamp(1.65rem,3.1vw,3rem) clamp(1.25rem,3vw,2.7rem) clamp(1.6rem,3vw,2.7rem)}
+#workshop .workshop-caption{color:#8c1832;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 1rem}
+#workshop .passage{font-size:clamp(1.95rem,2.9vw,3rem);line-height:1.23;letter-spacing:-.018em;color:#231c17;max-width:34ch}
+#workshop .passage [data-note]{background:transparent;border-bottom:1px solid #a84352;transition:color .18s,background-color .18s}
+#workshop .passage [data-note]:is(:hover,[aria-pressed=true]){color:#7c142b;background:#f4e3ca}
+#workshop .passage sup{color:#8b1831;padding-inline:.18em;font-size:.69rem}
+#workshop .workshop-hint{font-size:.79rem;color:#70665b;margin:1.15rem 0 0}
+#workshop .pencil{display:flex;flex-direction:column;align-items:start;border:0;border-left:1px solid #d7cbba;color:#4a2830;background:#f5ede1;padding:clamp(1.65rem,3.1vw,3rem) clamp(1.25rem,2.8vw,2.4rem);min-width:0}
+#workshop .note-head{width:100%;font-size:.75rem;letter-spacing:.1em;color:#8c1832;border-bottom:1px solid #dbc1b8;padding-bottom:.9rem}
+#workshop .note-head span:last-child{color:#75685d}
+#workshop .note-text{font-size:clamp(1.03rem,1.28vw,1.25rem);line-height:1.55;margin:1.05rem 0 1.35rem}
+#workshop .pencil .under{margin-top:auto;color:#861b30;font-size:.88rem;min-height:30px;border-width:1px}
+#workshop .history{border-top:1px solid #d7cbba;background:#fdfbf6;padding:1rem clamp(1.25rem,3vw,2.7rem)}
+#workshop .versions{gap:clamp(.8rem,2vw,1.6rem);flex-wrap:wrap}
+#workshop .versions button{font-size:.92rem;color:#665d52;line-height:1.35;padding:.46rem 0}
+#workshop .versions button[aria-pressed=true]{color:#85172f;text-decoration:underline;text-underline-offset:.37rem}
+#workshop .next-draft{font-size:.91rem;gap:.8rem;justify-content:center;padding:.7rem 1.1rem;background:#891731;color:white;white-space:nowrap}
+#workshop .next-draft:hover{background:#651021}
+#workshop .next-draft svg{color:inherit;transition:none}
+#workshop .next-draft:hover svg{transform:none}
+#workshop .manuscript.seen .paper{animation:none}
+#workshop .paper #note{animation:none}
+#workshop .manuscript.reveal.seen{animation:workshop-arrive .48s ease-out backwards}
+@keyframes workshop-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:930px){
+ #workshop .lab-head{gap:1.15rem}
+ #workshop .spread{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #workshop .workshop-toolbar{flex-wrap:wrap;gap:.25rem 1rem}
+ #workshop #examples{justify-content:flex-start}
+}
+@media(max-width:760px){
+ #workshop>.wrap{width:89%;padding-block:3.1rem}
+ #workshop .workshop-toolbar{display:block;padding:1rem 1.1rem .85rem}
+ #workshop .workshop-toolbar>p{margin-bottom:.4rem}
+ #workshop #examples{justify-content:space-between;gap:.3rem}
+ #workshop #examples button{font-size:clamp(.75rem,3.5vw,.96rem)}
+ #workshop .folio{padding:.8rem 1.1rem;font-size:.69rem}
+ #workshop .spread{grid-template-columns:1fr}
+ #workshop .workshop-reading{padding:1.55rem 1.1rem}
+ #workshop .passage{font-size:clamp(1.78rem,6.8vw,2.5rem)}
+ #workshop .pencil{border-left:0;border-top:1px solid #d7cbba;padding:1.2rem 1.1rem}
+ #workshop .note-text{font-size:1rem;margin:.85rem 0 1rem}
+ #workshop .history{padding:1rem 1.1rem;gap:.9rem}
+ #workshop .versions{gap:.6rem;justify-content:space-between}
+ #workshop .versions button{font-size:clamp(.73rem,3.3vw,.9rem)}
+ #workshop .next-draft{align-self:flex-start;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#workshop .manuscript.reveal.seen{animation:none}}
+.reduced #workshop .manuscript.reveal.seen{animation:none}

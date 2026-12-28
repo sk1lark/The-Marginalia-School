@@ -28,7 +28,7 @@ function view(mode,html,previous){
  const title=$('#dialogTitle');title.tabIndex=-1;title.focus({preventScroll:true});
 }
 function menu(){
- view('menu','<h2 id="dialogTitle" class="kicker" style="color:#fff">Menu</h2><a href="#diagnostic">Writing diagnostic</a><a href="#workshop">In the margins</a><a href="#programs">Our programs</a><button data-catalog>Course catalog</button><a href="#pager">Essay Pager</a><a href="#first-stories">First Stories · Ages 5–7</a><a href="#approach">How I teach</a><a href="#about">Meet Hayden</a><a href="review.html">The Marginalia Review</a><a href="gallery.html">Student gallery</a><a href="#tuition">Tuition &amp; availability</a><a href="Marginalia-Prospectus.pdf" download>Course prospectus (PDF)</a><button data-consult>Request a consultation</button><a href="#faq">Questions &amp; answers</a><a href="#contact">Contact</a>');
+ view('menu','<h2 id="dialogTitle" class="kicker" style="color:#fff">Menu</h2><a href="#diagnostic">Writing diagnostic</a><a href="#workshop">In the margins</a><a href="#programs">Our programs</a><button data-catalog>Course catalog</button><a href="#pager">Student portal</a><a href="#first-stories">First Stories · Ages 5–7</a><a href="#approach">How I teach</a><a href="#about">Meet Hayden</a><a href="review.html">The Marginalia Review</a><a href="gallery.html">Student gallery</a><a href="#tuition">Tuition &amp; availability</a><a href="Marginalia-Prospectus.pdf" download>Course prospectus (PDF)</a><button data-consult>Request a consultation</button><a href="#faq">Questions &amp; answers</a><a href="#contact">Contact</a>');
 }
 function catalog(area='',query='',focus=false){
  view('catalog','<div class="kicker">Live online classes</div><h2 id="dialogTitle">'+(area|| (focus?'Search courses':'Course catalog'))+'</h2><input id="find" type="search" placeholder="Search by course, age, or topic" aria-label="Search courses"><p id="count" aria-live="polite"></p><div id="list"></div>',area?()=>catalog():null);
@@ -197,40 +197,15 @@ window.addEventListener('resize',requestRender);window.addEventListener('load',r
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
 },{threshold:.05,rootMargin:'0px 0px -4% 0px'});
-document.querySelectorAll('.program,.split,.intro,.pager-copy,.pager-thread,.manuscript,.issue-copy,.starting>div:first-child,.lab-head,#approach>div,.portrait,.bio,.questions>div,.end .wrap,.story-image,#rates').forEach(el=>{
+document.querySelectorAll('.program,.split,.intro,.manuscript,.issue-copy,.starting>div:first-child,.lab-head,#approach>div,.portrait,.bio,.questions>div,.end .wrap,.story-image,#rates').forEach(el=>{
  el.classList.add('reveal');observer.observe(el);
 });
-// Trigger from stationary rows. Overlap adjacent reveals, even on a fast jump.
-const thread=$('.pager-thread');
-const messages=Array.from(thread.querySelectorAll('li'));
-let lastStart=0;
-const arrivals=new IntersectionObserver(entries=>{
- for(const {target,isIntersecting} of entries){
-  if(!isIntersecting || !target.classList.contains('pending'))continue;
-  const now=performance.now();
-  lastStart=reduced?now:Math.max(now,lastStart+155);
-  target.style.setProperty('--lag',(lastStart-now)+'ms');
-  target.classList.remove('pending');
-  if(!reduced)target.classList.add('entering');
- }
-},{threshold:.12});
-for(const message of messages){
- message.classList.add('pending');
- arrivals.observe(message);
-}
-thread.addEventListener('animationend',event=>{
- if(event.animationName==='thread-rise')event.target.closest('li').classList.remove('entering');
-});
-// Only reset after scrolling back above the entire demo.
-new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting && entry.boundingClientRect.top>=innerHeight){
-  lastStart=0;
-  for(const message of messages){
-   message.classList.remove('entering');
-   message.classList.add('pending');
-  }
- }
-}).observe(thread);
+// The Essay Pager is a secondary, native disclosure within the planned student portal.
+const pagerDetails=$('#portal');
+const showPager=()=>{if(location.hash==='#portal')pagerDetails.open=true};
+document.querySelectorAll('[data-open-pager]').forEach(a=>a.addEventListener('click',()=>{pagerDetails.open=true}));
+window.addEventListener('hashchange',showPager);
+showPager();
 $('#credits').onclick=()=>view('credits',`<h2 id="dialogTitle">Photo credits</h2>
 <p>These photographs appear under the <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>. Select a photographer’s name to see the original image.</p>
 <ul class="credits-list">
@@ -239,5 +214,5 @@ $('#credits').onclick=()=>view('credits',`<h2 id="dialogTitle">Photo credits</h2
 <li><span>Creative Writing</span><a href="https://unsplash.com/photos/black-typewriter-machine-o7BP1GRKk1s" target="_blank" rel="noopener noreferrer">Daniel McCullough</a></li>
 <li><span>College Essays · Princeton University</span><a href="https://unsplash.com/photos/collegiate-gothic-archway-on-university-campus-aCP1Lex3UeI" target="_blank" rel="noopener noreferrer">Lumin Osity</a></li>
 <li><span>First Stories</span><a href="https://unsplash.com/photos/a-child-is-drawing-a-picture-with-a-pencil-wIx7-JJBit8" target="_blank" rel="noopener noreferrer">Richard Bell</a></li>
-<li><span>Workshop, Essay Pager and Contact</span><a href="https://unsplash.com/photos/a-stack-of-old-books-sitting-on-top-of-a-table--Ha85DgjT2k" target="_blank" rel="noopener noreferrer">neil macc</a></li>
+<li><span>Workshop and Contact</span><a href="https://unsplash.com/photos/a-stack-of-old-books-sitting-on-top-of-a-table--Ha85DgjT2k" target="_blank" rel="noopener noreferrer">neil macc</a></li>
 </ul>`);

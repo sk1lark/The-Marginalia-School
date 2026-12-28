@@ -256,3 +256,53 @@
 }
 @media(prefers-reduced-motion:reduce){#workshop .manuscript.reveal.seen{animation:none}}
 .reduced #workshop .manuscript.reveal.seen{animation:none}
+
+/* The student portal: a calm institutional feature, with a secondary native disclosure. */
+#pager{background:#242526;color:#f8f7f3}
+#pager .portal-feature{padding-block:clamp(3.5rem,6.5vw,6.5rem)}
+#pager .portal-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,7.5vw,7rem);align-items:start}
+#pager .portal-status{font:700 .77rem/1.4 Sans,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#d6cebf;margin:0 0 1.25rem}
+#pager .portal-intro h2{font-size:clamp(3.8rem,6.15vw,6.8rem);line-height:.96;letter-spacing:-.05em;margin:0 0 1.45rem;color:#fffdf8}
+#pager .portal-intro>p:last-child{font:400 clamp(1.04rem,1.37vw,1.25rem)/1.6 Sans,Arial,sans-serif;color:#dedbd4;max-width:39ch}
+#pager .portal-resources h3{font-size:clamp(1.85rem,2.7vw,2.95rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 1.45rem}
+#pager .portal-resources dl{margin:0}
+#pager .portal-resources dl>div{border-top:1px solid #6b6862;padding:1.02rem 0}
+#pager .portal-resources dl>div:last-child{border-bottom:1px solid #6b6862}
+#pager .portal-resources dt{font:700 1.03rem/1.45 Sans,Arial,sans-serif;color:#fffdf8;margin:0 0 .27rem}
+#pager .portal-resources dd{font:400 .96rem/1.55 Sans,Arial,sans-serif;color:#d2cfc8;margin:0}
+#pager .portal-availability{font-size:.9rem;color:#d2cfc8;line-height:1.55;margin:1.35rem 0 0}
+#pager .portal-availability a{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+#pager #portal{border:0;border-top:2px solid #f2efe7;border-bottom:1px solid #777670;padding:0;margin:clamp(2.8rem,5.5vw,5rem) 0 0}
+#pager #portal summary{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;padding:1.18rem 0;font:700 clamp(1.05rem,1.4vw,1.35rem)/1.4 Sans,Arial,sans-serif;color:#f8f7f3;cursor:pointer}
+#pager #portal summary>span{width:auto;height:auto;display:block;background:none;border:0;color:inherit;border-radius:0}
+#pager #portal summary:after{display:none}
+#pager #portal summary .portal-expand{width:2rem;height:2rem;border-radius:50%;padding:.38rem;background:#4a4b4a;color:#fff;transition:background .2s,transform .22s}
+#pager #portal[open] summary .portal-expand{transform:rotate(45deg)}
+#pager #portal summary:hover .portal-expand,#pager #portal summary:focus-visible .portal-expand{background:#8c1731}
+#pager #portal .portal-detail-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start;gap:clamp(2rem,6vw,5.2rem);padding:1.15rem 0 2.5rem;animation:portal-appear .3s ease-out both}
+#pager .portal-detail-copy h3{font-size:clamp(1.95rem,2.8vw,2.8rem);line-height:1.13;margin:0 0 1rem}
+#pager .portal-detail-copy p{font:400 1rem/1.65 Sans,Arial,sans-serif;color:#dedbd4;margin:0 0 1rem}
+#pager .pager-thread{margin:0;background:transparent;padding:0;color:#f8f7f3;border:0;overflow:visible;isolation:auto;grid-column:auto;grid-row:auto;min-width:0;width:100%}
+#pager .pager-thread:before,#pager .pager-thread figcaption:after{display:none;content:none}
+#pager .pager-thread figcaption{margin:0;padding:0 0 .8rem;border-bottom:1px solid #85827d;font-size:.95rem;font-weight:700}
+#pager .pager-thread ol{display:block;margin:0;padding:0}
+#pager .pager-thread li,#pager .pager-thread .sent+.sent{max-width:none;margin:0;padding:.65rem 0;border-bottom:1px solid #545552;display:block;justify-self:stretch;width:100%}
+#pager .pager-thread li p{display:grid;grid-template-columns:4.55rem minmax(0,1fr);gap:.8rem;background:transparent;border-radius:0;padding:0;color:#ddd9d3;font:400 .95rem/1.5 Sans,Arial,sans-serif;letter-spacing:0;margin:0;animation:none;opacity:1;transform:none;mask-image:none}
+#pager .pager-thread .speaker{position:static;width:auto;height:auto;clip-path:none;overflow:visible;color:#aaa9a3;font-weight:700}
+#pager .pager-thread .reply .speaker{color:#f0d5b5}
+#pager .pager-thread .reply p{color:#fffdf8}
+@keyframes portal-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ #pager .portal-feature{width:89%;padding-block:3.3rem}
+ #pager .portal-main{grid-template-columns:1fr;gap:2.35rem}
+ #pager .portal-intro h2{font-size:clamp(3.5rem,11.4vw,4.6rem);margin-bottom:1.2rem}
+ #pager .portal-status{margin-bottom:.85rem}
+ #pager .portal-resources h3{font-size:2rem;margin-bottom:1.1rem}
+ #pager #portal{margin-top:2.5rem}
+ #pager #portal summary{padding:1rem 0}
+ #pager #portal .portal-detail-content{grid-template-columns:1fr;gap:1.3rem;padding:.7rem 0 1.7rem}
+ #pager .pager-thread li p{grid-template-columns:3.7rem minmax(0,1fr);gap:.6rem;font-size:.93rem}
+ #pager .pager-thread figcaption{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){#pager #portal .portal-detail-content{animation:none}#pager #portal summary .portal-expand{transition:none}}
+.reduced #pager #portal .portal-detail-content{animation:none}

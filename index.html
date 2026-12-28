@@ -73,23 +73,32 @@
 </section>
 <section id="workshop" class="studio" aria-labelledby="studio-title">
 <div class="wrap block">
-<div class="lab-head"><div><p class="kicker">Inside a workshop</p><h2 id="studio-title">In the <em>margins</em></h2></div>
-<p>See how a writer’s draft changes in response to a reader. Choose a sample, then select the numbered passages to read their margin notes. These are teaching examples.</p></div>
-<div class="manuscript">
-<div class="paper">
-<div class="workshop-toolbar">
-<p>Choose a passage</p>
-<div id="examples" role="group" aria-label="Choose a sample draft">
-<button type="button" aria-pressed="true">Academic essay</button><button type="button" aria-pressed="false">Short story</button><button type="button" aria-pressed="false">College essay</button>
-</div></div>
-<div class="folio"><span id="draft-label" aria-live="polite"></span><span id="folio-number"></span></div>
-<div class="spread">
-<div class="workshop-reading"><p class="workshop-caption">The manuscript</p><div id="draft" class="passage"></div><p class="workshop-hint">Select a numbered phrase to see its annotation.</p></div>
-<aside class="pencil"><div class="note-head"><span>Reader’s note</span><span id="note-count"></span></div><p class="note-text" id="note" aria-live="polite"></p><button type="button" id="next-note" class="under">Next note</button></aside>
-</div>
-<div class="history"><div id="drafts" class="versions" role="group" aria-label="Revision history"><button type="button">First draft</button><button type="button">Second draft</button><button type="button">Final draft</button></div>
-<button type="button" id="turn" class="next-draft"><span>Next draft</span><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 9H22M14 1l8 8-8 8"/></svg></button></div>
-</div></div>
+ <div class="lab-head"><h2 id="studio-title">In the margins</h2><p>Good feedback begins with a close reading. Follow a passage through three drafts, selecting its numbered phrases to see a reader’s notes. Each passage is a teaching example.</p></div>
+ <div class="workshop-editorial">
+  <div class="workshop-index">
+   <h3>Read an example</h3>
+   <div id="examples" role="group" aria-label="Choose a sample draft">
+    <button type="button" aria-pressed="true">Academic essay</button>
+    <button type="button" aria-pressed="false">Short story</button>
+    <button type="button" aria-pressed="false">College essay</button>
+   </div>
+   <img class="workshop-photo" src="books-32.webp" alt="Well-worn books stacked on a library table" loading="lazy" width="768" height="512">
+  </div>
+  <div class="manuscript">
+   <div class="paper">
+    <div class="folio"><span id="draft-label" aria-live="polite"></span><span id="folio-number"></span></div>
+    <div id="draft" class="passage"></div>
+    <aside class="pencil">
+     <div class="note-head"><span>Margin note</span><span id="note-count"></span></div>
+     <p class="note-text" id="note" aria-live="polite"></p>
+     <button type="button" id="next-note" class="under">Next note</button>
+    </aside>
+    <div class="history"><div id="drafts" class="versions" role="group" aria-label="Revision history"><button type="button">First draft</button><button type="button">Second draft</button><button type="button">Final draft</button></div>
+     <button type="button" id="turn" class="next-draft"><span>Next draft</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
 </div></section>
 <section id="programs" class="wrap block">
 <div class="split"><h2>Our programs</h2><button class="under" data-catalog>View all courses</button></div>

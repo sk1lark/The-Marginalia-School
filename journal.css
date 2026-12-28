@@ -172,66 +172,86 @@
 @media(max-width:365px){.ribbon .wrap{gap:.22rem;font-size:.8rem}.ribbon button{padding:0 .55rem}}
 @media(prefers-reduced-motion:reduce){.seal path,.subpage *,.studio *,.starting *,.volume,.volume *{animation:none!important;transition:none!important}}
 
-/* Workshop: a compact, typeset reading desk, in the school's paper and wine palette. */
-#workshop{background:#f1eee6;border-block:1px solid #ddd6c9}
-#workshop>.wrap{padding-block:clamp(3.4rem,6vw,6.3rem)}
-#workshop .lab-head{margin-bottom:clamp(1.9rem,3.4vw,3.3rem);gap:2rem}
-#workshop .lab-head>p{font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.6;color:#4a443d;max-width:43ch}
-#workshop .manuscript{perspective:none;position:relative}
+
+/* In the margins: a typographic feature, not a mock document or dashboard. */
+#workshop{background:#f5f3ef;border:0}
+#workshop>.wrap{padding-block:clamp(3.8rem,6.5vw,7rem)}
+#workshop .lab-head{
+ display:grid;grid-template-columns:1fr 1fr;align-items:end;
+ gap:clamp(2rem,7vw,6.5rem);border-bottom:3px solid #272323;
+ padding-bottom:clamp(1.4rem,2.7vw,2.7rem);margin-bottom:clamp(1.9rem,3.6vw,3.3rem)
+}
+#workshop .lab-head h2{font-size:clamp(3rem,4.55vw,5.4rem);line-height:1;letter-spacing:-.047em;color:#1e1b19}
+#workshop .lab-head>p{color:#393532;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.57;max-width:46ch}
+#workshop .workshop-editorial{display:grid;grid-template-columns:minmax(13.5rem,1fr) minmax(0,2.3fr);gap:clamp(2.5rem,6.5vw,6.2rem);align-items:start}
+#workshop .workshop-index h3{font-size:clamp(1.75rem,2.25vw,2.5rem);line-height:1.06;color:#201d1b;margin:0 0 1.2rem}
+#workshop #examples{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0 0 1.7rem;border:0}
+#workshop #examples button{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ font-size:1rem;font-weight:700;color:#35312e;line-height:1.4;
+ margin:0;padding:.8rem .1rem;border:0;border-top:1px solid #bcb5aa;
+}
+#workshop #examples button:last-child{border-bottom:1px solid #bcb5aa}
+#workshop #examples button:after{content:'→';font-weight:400;color:#756c63}
+#workshop #examples button[aria-pressed=true]{color:#921831}
+#workshop #examples button[aria-pressed=true]:after{color:#921831}
+#workshop #examples button:hover{text-decoration:underline;text-underline-offset:4px}
+#workshop .workshop-photo{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:center 56%;filter:saturate(.8)}
+#workshop .manuscript{perspective:none;min-width:0}
 #workshop .manuscript:before,#workshop .manuscript:after,#workshop .paper:before{display:none;content:none}
-#workshop .paper{padding:0;background:#fdfbf6;border:1px solid #c7bca7;box-shadow:0 7px 22px #5929180b;overflow:hidden}
-#workshop .workshop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;background:#78192f;color:#fff8ee;padding:.85rem clamp(1.25rem,3vw,2.7rem)}
-#workshop .workshop-toolbar>p{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ead8d5;flex:none}
-#workshop #examples{margin:0;border:0;gap:clamp(.8rem,2.6vw,2.3rem);justify-content:flex-end;flex-wrap:wrap;align-items:center}
-#workshop #examples button{color:#edd6d9;padding:.57rem 0 .4rem;font-size:.98rem;line-height:1.3;font-weight:700;border:0;border-bottom:2px solid transparent}
-#workshop #examples button[aria-pressed=true],#workshop #examples button:hover{color:#fff8ee;border-color:#fff8ee}
-#workshop .folio{padding:1rem clamp(1.25rem,3vw,2.7rem);color:#73665b;background:#f8f5ed;border-bottom:1px solid #ddd4c4;letter-spacing:.08em;font-size:.77rem}
-#workshop .spread{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch;margin:0;gap:0;min-height:0}
-#workshop .workshop-reading{padding:clamp(1.65rem,3.1vw,3rem) clamp(1.25rem,3vw,2.7rem) clamp(1.6rem,3vw,2.7rem)}
-#workshop .workshop-caption{color:#8c1832;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 1rem}
-#workshop .passage{font-size:clamp(1.95rem,2.9vw,3rem);line-height:1.23;letter-spacing:-.018em;color:#231c17;max-width:34ch}
-#workshop .passage [data-note]{background:transparent;border-bottom:1px solid #a84352;transition:color .18s,background-color .18s}
-#workshop .passage [data-note]:is(:hover,[aria-pressed=true]){color:#7c142b;background:#f4e3ca}
-#workshop .passage sup{color:#8b1831;padding-inline:.18em;font-size:.69rem}
-#workshop .workshop-hint{font-size:.79rem;color:#70665b;margin:1.15rem 0 0}
-#workshop .pencil{display:flex;flex-direction:column;align-items:start;border:0;border-left:1px solid #d7cbba;color:#4a2830;background:#f5ede1;padding:clamp(1.65rem,3.1vw,3rem) clamp(1.25rem,2.8vw,2.4rem);min-width:0}
-#workshop .note-head{width:100%;font-size:.75rem;letter-spacing:.1em;color:#8c1832;border-bottom:1px solid #dbc1b8;padding-bottom:.9rem}
-#workshop .note-head span:last-child{color:#75685d}
-#workshop .note-text{font-size:clamp(1.03rem,1.28vw,1.25rem);line-height:1.55;margin:1.05rem 0 1.35rem}
-#workshop .pencil .under{margin-top:auto;color:#861b30;font-size:.88rem;min-height:30px;border-width:1px}
-#workshop .history{border-top:1px solid #d7cbba;background:#fdfbf6;padding:1rem clamp(1.25rem,3vw,2.7rem)}
-#workshop .versions{gap:clamp(.8rem,2vw,1.6rem);flex-wrap:wrap}
-#workshop .versions button{font-size:.92rem;color:#665d52;line-height:1.35;padding:.46rem 0}
-#workshop .versions button[aria-pressed=true]{color:#85172f;text-decoration:underline;text-underline-offset:.37rem}
-#workshop .next-draft{font-size:.91rem;gap:.8rem;justify-content:center;padding:.7rem 1.1rem;background:#891731;color:white;white-space:nowrap}
-#workshop .next-draft:hover{background:#651021}
-#workshop .next-draft svg{color:inherit;transition:none}
-#workshop .next-draft:hover svg{transform:none}
-#workshop .manuscript.seen .paper{animation:none}
-#workshop .paper #note{animation:none}
-#workshop .manuscript.reveal.seen{animation:workshop-arrive .48s ease-out backwards}
-@keyframes workshop-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+#workshop .paper{background:transparent;padding:0;border:0;box-shadow:none;overflow:visible}
+#workshop .folio{margin:0 0 1.45rem;padding:0 0 .8rem;color:#665d54;border-bottom:1px solid #bcb5aa;letter-spacing:.06em;font-size:.78rem}
+#workshop #folio-number{color:#665d54}
+#workshop .passage{font-size:clamp(2.15rem,3.35vw,3.75rem);line-height:1.18;letter-spacing:-.025em;color:#1e1b19;max-width:37ch}
+#workshop .passage [data-note]{background:transparent;border-bottom:1px solid #a24350;transition:color .16s}
+#workshop .passage [data-note]:is(:hover,[aria-pressed=true]){color:#8d1730;background:transparent;border-color:#8d1730}
+#workshop .passage sup{color:#8d1730;font-size:.8rem;padding-left:.18em}
+#workshop .pencil{
+ display:grid;grid-template-columns:minmax(7rem,22%) minmax(0,1fr);align-items:start;gap:.6rem 1.65rem;
+ border:0;border-top:1px solid #c6bfb4;color:#272323;background:transparent;
+ margin-top:clamp(1.7rem,3.1vw,2.75rem);padding:1.23rem 0 1.4rem;
+}
+#workshop .note-head{display:block;color:#8d1730;font:700 .79rem/1.5 Sans,Arial,sans-serif;letter-spacing:.06em}
+#workshop .note-head span:last-child{display:block;color:#6d6257;font-weight:400;letter-spacing:0;margin:.32rem 0 0}
+#workshop .note-text{font:400 clamp(1.07rem,1.28vw,1.23rem)/1.55 Sans,Arial,sans-serif;letter-spacing:-.012em;margin:0}
+#workshop .pencil .under{grid-column:2;color:#292422;justify-self:start;min-height:34px;font-size:.9rem;padding-top:.3rem}
+#workshop .history{display:flex;flex-direction:row;align-items:center;border-top:1px solid #bcb5aa;padding:1.3rem 0 0;gap:1.1rem}
+#workshop .versions{gap:clamp(.75rem,2.6vw,2.2rem);flex-wrap:wrap}
+#workshop .versions button{font:700 .9rem/1.45 Sans,Arial,sans-serif;color:#61584f;padding:.4rem 0}
+#workshop .versions button[aria-pressed=true]{color:#8d1730;text-decoration:underline;text-underline-offset:.4rem}
+#workshop .next-draft{display:inline-flex;align-items:center;justify-content:center;gap:.85rem;flex:none;white-space:nowrap;font:700 .95rem/1.4 Sans,Arial,sans-serif;color:#282320;background:transparent;padding:.3rem 0}
+#workshop .next-draft svg{order:-1;border-radius:50%;background:#272323;color:#fff;width:2.45rem;height:2.45rem;padding:.65rem;transition:background .2s}
+#workshop .next-draft:hover{color:#8d1730;text-decoration:underline;text-underline-offset:4px}
+#workshop .next-draft:hover svg{transform:none;background:#8d1730}
+#workshop .manuscript.seen .paper,#workshop .paper #note{animation:none}
+#workshop .manuscript.reveal.seen{animation:workshop-arrive .44s ease-out backwards}
+@keyframes workshop-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:930px){
- #workshop .lab-head{gap:1.15rem}
- #workshop .spread{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
- #workshop .workshop-toolbar{flex-wrap:wrap;gap:.25rem 1rem}
- #workshop #examples{justify-content:flex-start}
+ #workshop .lab-head{gap:1.6rem}
+ #workshop .workshop-editorial{gap:2rem;grid-template-columns:minmax(11rem,1fr) minmax(0,2fr)}
+ #workshop .pencil{grid-template-columns:minmax(5rem,22%) 1fr;gap:.5rem 1rem}
 }
 @media(max-width:760px){
- #workshop>.wrap{width:89%;padding-block:3.1rem}
- #workshop .workshop-toolbar{display:block;padding:1rem 1.1rem .85rem}
- #workshop .workshop-toolbar>p{margin-bottom:.4rem}
- #workshop #examples{justify-content:space-between;gap:.3rem}
- #workshop #examples button{font-size:clamp(.75rem,3.5vw,.96rem)}
- #workshop .folio{padding:.8rem 1.1rem;font-size:.69rem}
- #workshop .spread{grid-template-columns:1fr}
- #workshop .workshop-reading{padding:1.55rem 1.1rem}
- #workshop .passage{font-size:clamp(1.78rem,6.8vw,2.5rem)}
- #workshop .pencil{border-left:0;border-top:1px solid #d7cbba;padding:1.2rem 1.1rem}
- #workshop .note-text{font-size:1rem;margin:.85rem 0 1rem}
- #workshop .history{padding:1rem 1.1rem;gap:.9rem}
- #workshop .versions{gap:.6rem;justify-content:space-between}
- #workshop .versions button{font-size:clamp(.73rem,3.3vw,.9rem)}
+ #workshop>.wrap{width:89%;padding-block:3.4rem}
+ #workshop .lab-head{grid-template-columns:1fr;gap:1.1rem;padding-bottom:1.65rem;margin-bottom:1.7rem}
+ #workshop .lab-head h2{font-size:clamp(3.15rem,11vw,4.3rem)}
+ #workshop .workshop-editorial{grid-template-columns:1fr;gap:1.7rem}
+ #workshop .workshop-index h3{font-size:1.6rem;margin-bottom:.55rem}
+ #workshop #examples{flex-direction:row;justify-content:flex-start;gap:.85rem;flex-wrap:wrap;margin:0}
+ #workshop #examples button,#workshop #examples button:last-child{padding:.65rem 0 .5rem;border:0;border-bottom:1px solid #bcb5aa;font-size:clamp(.79rem,3.4vw,.96rem)}
+ #workshop #examples button:after{display:none}
+ #workshop #examples button[aria-pressed=true]{border-color:#8d1730}
+ #workshop .workshop-photo{display:none}
+ #workshop .folio{margin-bottom:1rem;font-size:.69rem;padding:.4rem 0 .75rem}
+ #workshop .passage{font-size:clamp(1.98rem,7.2vw,2.6rem);line-height:1.2}
+ #workshop .pencil{grid-template-columns:1fr;margin-top:1.65rem;gap:.55rem;padding:1rem 0 1.2rem}
+ #workshop .note-head{display:flex;justify-content:space-between}
+ #workshop .note-head span:last-child{margin:0}
+ #workshop .note-text{font-size:1.05rem}
+ #workshop .pencil .under{grid-column:1}
+ #workshop .history{flex-direction:column;align-items:stretch;padding-top:.95rem;gap:.8rem}
+ #workshop .versions{justify-content:space-between;gap:.6rem}
+ #workshop .versions button{font-size:clamp(.79rem,3.3vw,.9rem)}
  #workshop .next-draft{align-self:flex-start;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#workshop .manuscript.reveal.seen{animation:none}}

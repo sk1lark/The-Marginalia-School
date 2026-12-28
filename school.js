@@ -239,5 +239,5 @@ $('#credits').onclick=()=>view('credits',`<h2 id="dialogTitle">Photo credits</h2
 <li><span>Creative Writing</span><a href="https://unsplash.com/photos/black-typewriter-machine-o7BP1GRKk1s" target="_blank" rel="noopener noreferrer">Daniel McCullough</a></li>
 <li><span>College Essays · Princeton University</span><a href="https://unsplash.com/photos/collegiate-gothic-archway-on-university-campus-aCP1Lex3UeI" target="_blank" rel="noopener noreferrer">Lumin Osity</a></li>
 <li><span>First Stories</span><a href="https://unsplash.com/photos/a-child-is-drawing-a-picture-with-a-pencil-wIx7-JJBit8" target="_blank" rel="noopener noreferrer">Richard Bell</a></li>
-<li><span>Essay Pager and Contact</span><a href="https://unsplash.com/photos/a-stack-of-old-books-sitting-on-top-of-a-table--Ha85DgjT2k" target="_blank" rel="noopener noreferrer">neil macc</a></li>
+<li><span>Workshop, Essay Pager and Contact</span><a href="https://unsplash.com/photos/a-stack-of-old-books-sitting-on-top-of-a-table--Ha85DgjT2k" target="_blank" rel="noopener noreferrer">neil macc</a></li>
 </ul>`);
